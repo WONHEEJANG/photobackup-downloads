@@ -8,7 +8,8 @@
 <style>
 :root{color-scheme:dark;--bg:#101316;--panel:#181d20;--text:#f3f6f3;--muted:#b2bdba;--accent:#bbf48b;--line:#353d3d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.65}
-main,header,footer{max-width:1000px;margin:auto;padding-inline:28px}header{padding-block:24px;border-bottom:1px solid var(--line);font-weight:750}
+main,header,footer{max-width:1000px;margin:auto;padding-inline:28px}header{padding-block:24px;border-bottom:1px solid var(--line);font-weight:750;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.lang-toggle{display:flex;gap:6px}.lang-toggle button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:650;cursor:pointer}.lang-toggle button[aria-pressed="true"]{color:#172216;background:var(--accent);border-color:var(--accent)}[hidden]{display:none!important}
 .hero{padding-block:70px 54px;display:grid;gap:44px;grid-template-columns:1.2fr .8fr;align-items:center}
 h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.12;letter-spacing:-.06em;margin:0}h1 span{color:var(--accent)}p{color:var(--muted)}.path{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px;display:grid;gap:12px}.path div{border-bottom:1px solid var(--line);padding-bottom:12px}.path div:last-child{border:0;padding:0}.path strong{display:block}.path span{color:var(--muted);font-size:.9rem}
 section.install{border-top:1px solid var(--line);padding-block:30px 54px}ol{padding-left:1.5rem;color:var(--muted)}li{padding-block:6px}li strong{color:var(--text)}
@@ -17,8 +18,9 @@ section.install{border-top:1px solid var(--line);padding-block:30px 54px}ol{padd
 </style>
 </head>
 <body>
-<header>Mac as Photo Vault</header>
+<header><span>Mac as Photo Vault</span><span class="lang-toggle" role="group" aria-label="Language"><button type="button" data-set-lang="ko" aria-pressed="true">한국어</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></header>
 <main>
+<div class="lang-block" data-lang="ko">
 <div class="hero">
 <div><h1>맥북에<br><span>백업하기.</span></h1><p>집 Wi-Fi에서 사진과 영상을 Mac으로 보내고, iPhone 앱의 갤러리에서 다시 열어보세요.</p><a class="button" href="#migration">기존 사진 옮기기 ↓</a></div>
 <div class="path" aria-label="백업 경로"><div><strong>iPhone</strong><span>사진과 영상 선택 및 백업</span></div><div><strong>Mac 수신기</strong><span>같은 Wi-Fi에서 파일 수신</span></div><div><strong>외장 디스크</strong><span>PhotoBackup 폴더에 원본 저장</span></div></div>
@@ -26,7 +28,7 @@ section.install{border-top:1px solid var(--line);padding-block:30px 54px}ol{padd
 <section class="install" aria-labelledby="guide"><h2 id="guide">설치하고 연결하기</h2>
 <ol><li><strong>Mac 수신기 설치.</strong> 아래 DMG를 열고 수신기 앱을 응용 프로그램 폴더로 옮깁니다.</li>
 <li><strong>저장 디스크 연결.</strong> 수신기 앱을 열면 연결 창이 나타납니다. 외장 디스크를 선택하고 수신을 시작하세요.</li>
-<li><strong>iPhone 연결.</strong> 내부 테스터는 초대받은 TestFlight에서 iPhone 앱을 설치할 수 있습니다. 두 기기를 같은 Wi-Fi에 연결하세요. 백업 탭에서 ‘QR로 맥 연결’을 누르고 맥 수신기에 표시된 QR을 스캔하세요.</li></ol></section>
+<li><strong>iPhone 연결.</strong> iPhone 앱은 <a href="https://apps.apple.com/kr/app/id6830182277">App Store에서 받을 수 있습니다</a>. 두 기기를 같은 Wi-Fi에 연결하세요. 백업 탭에서 ‘QR로 맥 연결’을 누르고 맥 수신기에 표시된 QR을 스캔하세요.</li></ol></section>
 <section class="journey" aria-labelledby="migration">
 <h2 id="migration">기존 사진은 어디에 있나요?</h2>
 <div class="journey-grid">
@@ -55,8 +57,67 @@ section.install{border-top:1px solid var(--line);padding-block:30px 54px}ol{padd
 <p>Mac as Photo Vault Receiver 0.3.0 · Apple Silicon · macOS 27.2 이상 · Python 3 필요</p>
 <a class="button" href="https://github.com/WONHEEJANG/photobackup-downloads/releases/download/v0.3.0-notarized/Mac-as-Photo-Vault-Receiver.dmg">Mac용 DMG 다운로드 ↓</a>
 <p class="note">VP9 동영상 미리보기를 만들려면 맥에 FFmpeg가 필요합니다. Homebrew를 쓰는 경우 터미널에서 <code>brew install ffmpeg</code>를 실행하세요.</p>
-<p class="note">Mac 수신기는 Apple Developer ID 서명과 공증을 완료했습니다. iPhone 앱은 TestFlight 내부 테스터 초대가 필요합니다.</p></section>
+<p class="note">Mac 수신기는 Apple Developer ID 서명과 공증을 완료했습니다. iPhone 앱은 App Store에서 받을 수 있습니다.</p></section>
+</div>
+<div class="lang-block" data-lang="en" hidden>
+<div class="hero">
+<div><h1>Back up<br><span>to your Mac.</span></h1><p>Send photos and videos to your Mac over home Wi-Fi, and open them again in the iPhone app's gallery.</p><a class="button" href="#migration">Move existing photos ↓</a></div>
+<div class="path" aria-label="Backup path"><div><strong>iPhone</strong><span>Choose photos and videos to back up</span></div><div><strong>Mac Receiver</strong><span>Receives files over the same Wi-Fi</span></div><div><strong>External disk</strong><span>Originals saved in the PhotoBackup folder</span></div></div>
+</div>
+<section class="install" aria-labelledby="guide-en"><h2 id="guide-en">Install and connect</h2>
+<ol><li><strong>Install the Mac receiver.</strong> Open the DMG below and move the receiver app into your Applications folder.</li>
+<li><strong>Connect a storage disk.</strong> Open the receiver app and a setup window appears. Choose an external disk and start receiving.</li>
+<li><strong>Connect your iPhone.</strong> Get the iPhone app from the <a href="https://apps.apple.com/kr/app/id6830182277">App Store</a>. Connect both devices to the same Wi-Fi. In the Backup tab, tap “Connect Mac with QR” and scan the QR shown on the Mac receiver.</li></ol></section>
+<section class="journey" aria-labelledby="migration-en">
+<h2 id="migration-en">Where are your existing photos?</h2>
+<div class="journey-grid">
+<article class="journey-card">
+<h3>Google Photos</h3>
+<ol class="flow" aria-label="Migration path"><li><span aria-hidden="true">☁️</span>Takeout</li><li><span aria-hidden="true">💽</span>Mac · SSD</li><li><span aria-hidden="true">📱</span>Gallery</li></ol>
+<ol><li>Export <strong>Google Photos</strong> from Google Takeout and unzip it on your Mac.</li>
+<li>Import the unzipped folder into the <strong>SSD library</strong>. This step currently runs in the Mac terminal.</li>
+<li>In the iPhone app, tap <strong>Backup → Load into Gallery → Load All at Once</strong> to receive the list and previews.</li></ol>
+<div class="actions"><a href="https://takeout.google.com/">Open Google Takeout ↗</a></div>
+<details><summary>Commands on the Mac</summary>
+<p>Run these in the folder containing the project's <code>photo_library.py</code> and <code>photo_receiver.py</code>. Replace both paths with your real SSD and unzipped folder.</p>
+<pre><code>SSD_VOLUME='/Volumes/Your SSD' python3 photo_library.py import-takeout '/path/Takeout/Google Photos'</code></pre></details>
+</article>
+<article class="journey-card">
+<h3>iCloud · iPhone Photos</h3>
+<ol class="flow" aria-label="Migration path"><li><span aria-hidden="true">☁️</span>iCloud</li><li><span aria-hidden="true">📱</span>Photo originals</li><li><span aria-hidden="true">💽</span>Mac · SSD</li></ol>
+<ol><li>Originals that live only in iCloud download over Wi-Fi. On your iPhone, choose <strong>Settings → Apple Account → iCloud → Photos → Download and Keep Originals</strong>.</li>
+<li>Allow the app full photo access and tap <strong>Backup → Photo Library → Back Up Entire Library</strong>.</li>
+<li>Check the backup-complete mark in the gallery.</li></ol>
+<div class="actions"><a href="https://support.apple.com/en-us/108306">Apple's guide to downloading originals ↗</a></div>
+</article>
+</div>
+</section>
+<section class="download" aria-labelledby="download-en"><h2 id="download-en">Download the Mac Receiver</h2>
+<p>Mac as Photo Vault Receiver 0.3.0 · Apple Silicon · macOS 27.2 or later · Python 3 required</p>
+<a class="button" href="https://github.com/WONHEEJANG/photobackup-downloads/releases/download/v0.3.0-notarized/Mac-as-Photo-Vault-Receiver.dmg">Download DMG for Mac ↓</a>
+<p class="note">FFmpeg is required on your Mac to create VP9 video previews. If you use Homebrew, run <code>brew install ffmpeg</code> in Terminal.</p>
+<p class="note">The Mac receiver is signed with an Apple Developer ID and notarized. The iPhone app is available on the App Store.</p></section>
+</div>
 </main>
 <footer>맥북에 백업하기 · Mac as Photo Vault</footer>
+<script>
+(function(){
+  var titles={ko:"맥북에 백업하기 — Mac as Photo Vault 수신기 다운로드",en:"Back up to your Mac — Mac as Photo Vault Receiver Download"};
+  var descs={ko:"맥북에 백업하기 수신기를 설치하고 iPhone의 사진과 영상을 외장 SSD에 백업하세요.",en:"Install the Mac as Photo Vault receiver and back up your iPhone photos and videos to an external SSD."};
+  function setLang(l){
+    if(l!=="ko"&&l!=="en")l="ko";
+    document.documentElement.lang=l;
+    document.title=titles[l];
+    var m=document.querySelector('meta[name="description"]'); if(m)m.setAttribute("content",descs[l]);
+    document.querySelectorAll(".lang-block").forEach(function(el){el.hidden=el.getAttribute("data-lang")!==l;});
+    document.querySelectorAll("[data-set-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-set-lang")===l?"true":"false");});
+    try{localStorage.setItem("pb-lang",l);}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem("pb-lang");}catch(e){}
+  var initial=saved||((navigator.language||"").toLowerCase().indexOf("en")===0?"en":"ko");
+  document.querySelectorAll("[data-set-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-set-lang"));});});
+  setLang(initial);
+})();
+</script>
 </body>
 </html>
